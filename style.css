@@ -1,0 +1,2411 @@
+:root {
+    --sage: #879780;
+    --sage-dark: #657761;
+    --sage-pale: #e8ede5;
+    --ivory: #e8e5d9;
+    --cream: #f8f6ef;
+    --paper: #fffefa;
+    --ink: #303832;
+    --muted: #777e75;
+    --line: #e5e4db;
+
+    --serif: "Playfair Display", Georgia, serif;
+    --sans: "DM Sans", Arial, sans-serif;
+
+    --shadow: 0 18px 50px rgba(47, 57, 48, .09);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* 2. ANNOUNCEMENT BAR & HEADER
+   ========================================================= */
+
+.announcement {
+    text-align: center;
+    background: var(--sage-dark);
+    color: white;
+    padding: 9px 12px;
+    font-size: 11px;
+    letter-spacing: .08em;
+}
+
+.announcement span {
+    padding: 0 8px;
+    color: #e6e9d9;
+}
+
+.site-header {
+    height: 82px;
+    padding: 0 6.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 254, 250, .96);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.brand {
+    font-weight: 700;
+    letter-spacing: .15em;
+    font-size: 17px;
+    text-decoration: none;
+    color: var(--ink);
+    line-height: 1.2;
+}
+
+.brand span,
+.footer-brand span {
+    color: var(--sage);
+}
+
+.brand small {
+    display: block;
+    font-size: 8px;
+    letter-spacing: .24em;
+    color: var(--muted);
+    font-weight: 500;
+    margin-top: 5px;
+}
+
+.main-nav {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-link,
+.icon-button,
+.menu-toggle {
+    border: 0;
+    background: none;
+    color: var(--ink);
+}
+
+.nav-link {
+    font-size: 12px;
+    color: #727970;
+    padding: 10px 0;
+    position: relative;
+}
+
+.nav-link.active,
+.nav-link:hover {
+    color: var(--sage-dark);
+}
+
+.nav-link.active:after {
+    content: "";
+    height: 2px;
+    width: 18px;
+    background: var(--sage);
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.header-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.icon-button {
+    font-size: 22px;
+    position: relative;
+    padding: 5px;
+}
+
+.count {
+    font-size: 9px;
+    background: var(--sage);
+    color: white;
+    border-radius: 20px;
+    padding: 2px 5px;
+    vertical-align: top;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 21px;
+}
+
+
+/* 3. PAGE VISIBILITY & SHARED ELEMENTS
+   ========================================================= */
+
+.view {
+    display: none;
+}
+
+.view.active {
+    display: block;
+}
+
+
+/* 4. HOMEPAGE HERO
+   ========================================================= */
+
+.hero {
+    min-height: 550px;
+    padding: 66px 8% 56px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5%;
+    align-items: center;
+    background: #f0efe6;
+}
+
+.hero-copy {
+    max-width: 510px;
+}
+
+.eyebrow {
+    font-size: 9px;
+    letter-spacing: .2em;
+    color: var(--sage-dark);
+    font-weight: 700;
+    margin: 0 0 17px;
+}
+
+.hero h1,
+.page-intro h1 {
+    font: 500 clamp(44px, 6vw, 76px)/1.05 var(--serif);
+    letter-spacing: -.04em;
+    margin: 0;
+}
+
+.hero h1 em,
+.page-intro h1 em,
+.studio-banner h2 em {
+    font-weight: 500;
+    color: var(--sage-dark);
+}
+
+.hero-text {
+    max-width: 410px;
+    line-height: 1.9;
+    color: #697168;
+    margin: 24px 0 28px;
+    font-size: 13px;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.button {
+    border: 0;
+    padding: 15px 21px;
+    font-size: 11px;
+    letter-spacing: .04em;
+    transition: .2s;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.button-dark {
+    background: var(--ink);
+    color: white;
+}
+
+.button-light {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.button span {
+    margin-left: 18px;
+}
+
+.text-button {
+    border: 0;
+    background: none;
+    color: var(--sage-dark);
+    font-size: 11px;
+    padding: 8px 0;
+}
+
+.text-button:hover {
+    text-decoration: underline;
+}
+
+.hero-note {
+    margin-top: 60px;
+    color: #838a7f;
+    font-size: 10px;
+    letter-spacing: .05em;
+}
+
+.tiny-flower {
+    font-size: 19px;
+    color: var(--sage);
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+.hero-art {
+    height: 420px;
+    position: relative;
+    max-width: 540px;
+    width: 100%;
+    justify-self: end;
+}
+
+.hero-photo {
+    position: absolute;
+    background-size: cover;
+    background-position: center;
+    box-shadow: var(--shadow);
+}
+
+.hero-photo-one {
+    width: 65%;
+    height: 87%;
+    left: 5%;
+    top: 3%;
+    background-image: url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=900&q=85');
+    background-color: #d6d9cc;
+}
+
+.hero-photo-two {
+    width: 40%;
+    height: 53%;
+    right: 0;
+    bottom: 2%;
+    border: 10px solid var(--cream);
+    background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=85');
+    background-color: #c5cbbd;
+}
+
+.hero-stamp {
+    position: absolute;
+    z-index: 2;
+    right: 3%;
+    top: 2%;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: var(--sage);
+    color: white;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: .12em;
+    transform: rotate(10deg);
+}
+
+.hero-caption {
+    position: absolute;
+    bottom: -4px;
+    left: 5%;
+    width: 65%;
+    font-size: 8px;
+    letter-spacing: .12em;
+    color: #697168;
+    display: flex;
+    justify-content: space-between;
+}
+
+
+/* 5. HOMEPAGE SECTIONS & CATEGORY CARDS
+   ========================================================= */
+
+.section-block {
+    padding: 85px 8%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 30px;
+}
+
+.section-heading h2,
+.studio-banner h2,
+.about-card h2 {
+    font: 500 clamp(30px, 4vw, 43px)/1.12 var(--serif);
+    margin: 0;
+    letter-spacing: -.025em;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.category-card {
+    height: 260px;
+    border: 0;
+    padding: 23px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: white;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.category-card:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(25, 35, 28, .6),
+        rgba(25, 35, 28, .04)
+    );
+}
+
+.category-card > * {
+    position: relative;
+}
+
+.category-women {
+    background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=80');
+    background-color: #b9c2b1;
+}
+
+.category-men {
+    background-image: url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700&q=80');
+    background-color: #9da99b;
+}
+
+.category-layers {
+    background-image: url('https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=700&q=80');
+    background-color: #b5b5a6;
+}
+
+.category-card span,
+.category-card i {
+    font-size: 9px;
+    letter-spacing: .13em;
+    font-style: normal;
+}
+
+.category-card strong {
+    font: 500 34px var(--serif);
+}
+
+.soft-section {
+    background: #f0efe8;
+}
+
+
+/* 6. PRODUCT GRID & PRODUCT CARDS
+   ========================================================= */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.product-card {
+    min-width: 0;
+}
+
+.product-visual {
+    height: 270px;
+    position: relative;
+    background: #e9e8df;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.product-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s;
+}
+
+.product-card:hover .product-visual img {
+    transform: scale(1.04);
+}
+
+.product-placeholder {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #e9e9df, #d9dfd4);
+    font: italic 25px var(--serif);
+    color: #7b8978;
+}
+
+.product-badge {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    background: rgba(255, 254, 250, .9);
+    padding: 6px 9px;
+    font-size: 8px;
+    letter-spacing: .12em;
+}
+
+.heart-button {
+    position: absolute;
+    right: 11px;
+    top: 10px;
+    border: 0;
+    background: rgba(255, 254, 250, .9);
+    border-radius: 50%;
+    width: 31px;
+    height: 31px;
+    font-size: 18px;
+    color: var(--ink);
+}
+
+.heart-button.liked {
+    color: #a75d60;
+}
+
+.product-info {
+    padding: 13px 2px;
+}
+
+.product-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.product-name {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.product-price {
+    font-size: 12px;
+}
+
+.product-sub {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.quick-add {
+    border: 0;
+    background: none;
+    color: var(--sage-dark);
+    font-size: 10px;
+    margin-top: 10px;
+    padding: 0;
+}
+
+
+/* 7. STUDIO PROMOTION BANNER
+   ========================================================= */
+
+.studio-banner {
+    margin: 25px 8% 85px;
+    padding: 55px 7%;
+    background: var(--sage-dark);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 300px;
+    overflow: hidden;
+}
+
+.studio-banner .eyebrow {
+    color: #dce5d7;
+}
+
+.studio-banner h2 em {
+    color: #e3e9dc;
+}
+
+.studio-banner p:not(.eyebrow) {
+    color: #e1e5dd;
+    max-width: 360px;
+    line-height: 1.8;
+    font-size: 12px;
+    margin: 18px 0 23px;
+}
+
+.banner-orbit {
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgba(255, 255, 255, .4);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    position: relative;
+    margin-right: 6%;
+}
+
+.banner-orbit:before,
+.banner-orbit:after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 50%;
+    inset: 22px;
+}
+
+.banner-orbit:after {
+    inset: 46px;
+}
+
+.orbit-dot {
+    position: absolute;
+    right: 10px;
+    top: 24px;
+    font-size: 29px;
+}
+
+.banner-card {
+    background: var(--cream);
+    color: var(--sage-dark);
+    padding: 24px;
+    font: 600 17px/1.5 var(--serif);
+    letter-spacing: .12em;
+    transform: rotate(-8deg);
+    z-index: 1;
+}
+
+
+/* 8. SHOP & CONTENT PAGES
+   ========================================================= */
+
+.page-view {
+    padding: 62px 8% 90px;
+    min-height: 65vh;
+}
+
+.page-intro {
+    margin: 0 0 42px;
+}
+
+.page-intro h1 {
+    font-size: clamp(42px, 5vw, 62px);
+}
+
+.page-intro > p:last-child {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 16px;
+}
+
+.shop-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.filter-row {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.filter-chip {
+    border: 1px solid var(--line);
+    background: transparent;
+    border-radius: 30px;
+    padding: 9px 14px;
+    font-size: 10px;
+    color: #687167;
+}
+
+.filter-chip.selected,
+.filter-chip:hover {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: white;
+}
+
+.sort-label {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+select,
+input,
+textarea {
+    border: 1px solid var(--line);
+    background: #fffefa;
+    padding: 11px;
+    color: var(--ink);
+    outline-color: var(--sage);
+}
+
+.sort-label select {
+    border: 0;
+    background: transparent;
+    font-size: 10px;
+}
+
+
+/* 9. VIRTUAL WARDROBE STUDIO
+   ========================================================= */
+
+.studio-intro {
+    margin-bottom: 32px;
+}
+
+.studio-layout {
+    display: grid;
+    grid-template-columns: 235px minmax(300px, 1fr) 285px;
+    gap: 18px;
+    align-items: start;
+}
+
+.studio-sidebar,
+.wardrobe-panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 20px;
+}
+
+.studio-step {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    margin: 2px 0 14px;
+}
+
+.studio-step > span {
+    font: italic 16px var(--serif);
+    color: var(--sage);
+}
+
+.studio-step b {
+    display: block;
+    font-size: 11px;
+}
+
+.studio-step small {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.model-choice {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 25px;
+}
+
+.model-button {
+    border: 1px solid var(--line);
+    background: white;
+    padding: 9px 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+}
+
+.model-button.selected {
+    border-color: var(--sage);
+    background: var(--sage-pale);
+}
+
+.model-button i {
+    display: none;
+    margin-left: auto;
+    color: var(--sage-dark);
+}
+
+.model-button.selected i {
+    display: block;
+}
+
+.model-mini {
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #e4e8df;
+    color: var(--sage-dark);
+    font-size: 16px;
+}
+
+.view-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f1f1eb;
+    padding: 4px;
+    margin-bottom: 25px;
+}
+
+.view-switch button {
+    border: 0;
+    background: transparent;
+    padding: 8px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.view-switch button.selected {
+    background: white;
+    color: var(--sage-dark);
+    box-shadow: 0 2px 8px #0000000b;
+}
+
+.measure-control {
+    margin: 19px 0;
+}
+
+.measure-control label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+}
+
+.measure-control label strong {
+    color: var(--sage-dark);
+}
+
+input[type=range] {
+    width: 100%;
+    padding: 0;
+    margin: 13px 0 4px;
+    accent-color: var(--sage);
+    border: 0;
+    background: transparent;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8px;
+    color: #92988f;
+}
+
+.measure-control select {
+    width: 100%;
+    margin-top: 10px;
+    font-size: 10px;
+}
+
+.small-note {
+    font-size: 9px;
+    color: #8a9087;
+    line-height: 1.6;
+}
+
+.model-stage {
+    background: #eceee7;
+    border: 1px solid #e1e5db;
+    min-height: 720px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.model-stage:before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(124, 143, 119, .2);
+    border-radius: 50%;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+}
+
+.model-stage:after {
+    content: "";
+    position: absolute;
+    width: 310px;
+    height: 310px;
+    border: 1px solid rgba(124, 143, 119, .15);
+    border-radius: 50%;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+}
+
+.stage-top,
+.stage-bottom {
+    display: flex;
+    justify-content: space-between;
+    padding: 17px 19px;
+    font-size: 8px;
+    letter-spacing: .13em;
+    color: #737e70;
+    position: relative;
+    z-index: 2;
+}
+
+.mannequin-wrap {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 600px;
+}
+
+.mannequin {
+    height: 570px;
+    width: 280px;
+    transform: scale(var(--width-scale, 1), var(--height-scale, 1));
+    transform-origin: center bottom;
+    transition: transform .25s;
+}
+
+.model-svg {
+    height: 100%;
+    width: 100%;
+    overflow: visible;
+}
+
+.mannequin[data-model=men] #hair-back,
+.mannequin[data-model=men] #hair-front {
+    display: none;
+}
+
+.mannequin[data-side=back] #hair-front {
+    display: none;
+}
+
+.mannequin[data-side=front] #hair-back {
+    display: none;
+}
+
+.mannequin[data-model=men] #body-shape,
+.mannequin[data-model=men] #clothing-layer {
+    transform: scaleX(1.08);
+    transform-origin: 160px 300px;
+}
+
+.mannequin[data-shape=slim] #body-shape,
+.mannequin[data-shape=slim] #clothing-layer {
+    transform: scaleX(.87);
+    transform-origin: 160px 300px;
+}
+
+.mannequin[data-shape=curvy] #body-shape,
+.mannequin[data-shape=curvy] #clothing-layer {
+    transform: scaleX(1.15);
+    transform-origin: 160px 300px;
+}
+
+.mannequin[data-model=men][data-shape=slim] #body-shape,
+.mannequin[data-model=men][data-shape=slim] #clothing-layer {
+    transform: scaleX(.96);
+    transform-origin: 160px 300px;
+}
+
+.mannequin[data-model=men][data-shape=curvy] #body-shape,
+.mannequin[data-model=men][data-shape=curvy] #clothing-layer {
+    transform: scaleX(1.2);
+    transform-origin: 160px 300px;
+}
+
+.mannequin[data-side=back] #clothing-layer {
+    opacity: .92;
+}
+
+
+/* 10. WARDROBE PRODUCTS & OUTFIT SLOTS
+   ========================================================= */
+
+.wardrobe-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.wardrobe-heading .eyebrow {
+    font-size: 8px;
+    margin-bottom: 5px;
+}
+
+.wardrobe-heading h3,
+.admin-layout h3,
+.admin-orders h3 {
+    font: 500 21px var(--serif);
+    margin: 0;
+}
+
+.clear-button {
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.outfit-slots {
+    margin: 15px 0;
+}
+
+.outfit-slot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--line);
+    padding: 9px;
+    margin-bottom: 6px;
+    font-size: 9px;
+}
+
+.outfit-slot span {
+    color: var(--muted);
+}
+
+.outfit-slot button {
+    border: 0;
+    background: none;
+    color: #9a7774;
+}
+
+.wardrobe-divider {
+    height: 1px;
+    background: var(--line);
+    margin: 20px 0;
+}
+
+.studio-category-tabs {
+    display: flex;
+    gap: 5px;
+    margin: 14px 0;
+    flex-wrap: wrap;
+}
+
+.studio-category-tabs button {
+    border: 0;
+    background: #f0f1eb;
+    padding: 7px 9px;
+    font-size: 8px;
+    color: #697268;
+}
+
+.studio-category-tabs button.selected {
+    background: var(--sage);
+    color: white;
+}
+
+.studio-products {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    max-height: 300px;
+    overflow: auto;
+}
+
+.studio-product {
+    border: 1px solid var(--line);
+    background: white;
+    text-align: left;
+    padding: 0 0 8px;
+    min-width: 0;
+}
+
+.studio-product .mini-visual {
+    height: 92px;
+    display: grid;
+    place-items: center;
+    background: #e9e9df;
+    color: var(--sage-dark);
+    font: italic 16px var(--serif);
+}
+
+.studio-product strong,
+.studio-product small {
+    display: block;
+    margin: 6px 7px 0;
+    font-size: 8px;
+}
+
+.studio-product small {
+    color: var(--muted);
+}
+
+.full-button {
+    width: 100%;
+    margin-top: 17px;
+    padding: 12px;
+}
+
+
+/* 11. CART & CHECKOUT
+   ========================================================= */
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 35px;
+}
+
+.cart-row {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    gap: 17px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: center;
+}
+
+.cart-thumb {
+    height: 100px;
+    background: #e7e9df;
+    display: grid;
+    place-items: center;
+    color: var(--sage-dark);
+    font: italic 16px var(--serif);
+}
+
+.cart-row h4 {
+    margin: 0 0 7px;
+    font-size: 12px;
+}
+
+.cart-row p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.cart-row button {
+    border: 0;
+    background: none;
+    color: var(--sage-dark);
+    font-size: 10px;
+    margin-top: 9px;
+    padding: 0;
+}
+
+.cart-summary {
+    background: #f0f0e8;
+    padding: 23px;
+    height: max-content;
+}
+
+.cart-summary h3 {
+    font: 500 22px var(--serif);
+    margin: 0 0 20px;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    font-size: 11px;
+    color: #687167;
+}
+
+.summary-total {
+    border-top: 1px solid #d9ddd3;
+    padding-top: 15px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.cart-summary .button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.empty-state {
+    padding: 45px 20px;
+    text-align: center;
+    background: #f0f0e8;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.empty-state h3 {
+    font: 500 25px var(--serif);
+    color: var(--ink);
+    margin: 0 0 10px;
+}
+
+.checkout-form {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 25px;
+    align-items: start;
+}
+
+.checkout-fields {
+    background: var(--paper);
+    padding: 25px;
+    border: 1px solid var(--line);
+}
+
+.checkout-fields h3 {
+    font: 500 23px var(--serif);
+    margin: 0 0 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.form-grid .wide {
+    grid-column: 1/-1;
+}
+
+label {
+    display: block;
+    font-size: 10px;
+    color: #667064;
+}
+
+label input,
+label select,
+label textarea {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+    font-size: 11px;
+}
+
+.checkout-form > .button {
+    grid-column: 1/-1;
+    justify-self: start;
+}
+
+
+/* 12. ADMIN SECTION
+   ========================================================= */
+
+.admin-layout {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 25px;
+}
+
+.admin-form {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 22px;
+    display: grid;
+    gap: 13px;
+}
+
+.admin-form h3 {
+    margin-bottom: 8px;
+}
+
+.admin-form .form-grid {
+    gap: 10px;
+}
+
+.admin-form textarea {
+    resize: vertical;
+}
+
+.admin-products {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 22px;
+}
+
+.admin-topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.admin-topline span {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.admin-product-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+    gap: 10px;
+    font-size: 10px;
+}
+
+.admin-product-row small {
+    display: block;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.admin-product-row button {
+    border: 0;
+    background: none;
+    color: var(--sage-dark);
+    font-size: 10px;
+}
+
+.admin-orders {
+    margin-top: 25px;
+    background: var(--paper);
+    padding: 22px;
+    border: 1px solid var(--line);
+}
+
+.order-line {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    font-size: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+
+/* 13. ABOUT SECTION & FOOTER
+   ========================================================= */
+
+.about-card {
+    background: #e9ede5;
+    padding: 55px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-mark {
+    font: 600 clamp(45px, 8vw, 95px) var(--serif);
+    letter-spacing: -.08em;
+    color: var(--sage-dark);
+}
+
+.about-mark span {
+    color: #b0b9a9;
+}
+
+.about-card p:not(.eyebrow) {
+    max-width: 430px;
+    color: #667064;
+    line-height: 1.9;
+    font-size: 12px;
+}
+
+.site-footer {
+    background: #303832;
+    color: #f7f6ef;
+    text-align: center;
+    padding: 42px 20px;
+}
+
+.footer-brand {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: .16em;
+}
+
+.site-footer p {
+    color: #c5cec1;
+    font-size: 11px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    margin: 22px;
+}
+
+.footer-links button {
+    border: 0;
+    background: none;
+    color: #e2e8df;
+    font-size: 10px;
+}
+
+.site-footer small {
+    color: #aeb8ad;
+    font-size: 9px;
+}
+
+
+/* 14. MODALS & NOTIFICATIONS
+   ========================================================= */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(27, 35, 29, .55);
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal-card {
+    position: relative;
+    background: var(--paper);
+    max-width: 750px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: auto;
+    padding: 28px;
+}
+
+.modal-close {
+    position: absolute;
+    right: 17px;
+    top: 12px;
+    border: 0;
+    background: none;
+    font-size: 27px;
+    z-index: 2;
+}
+
+.modal-product {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.modal-visual {
+    height: 340px;
+    background: #e8eae1;
+    display: grid;
+    place-items: center;
+    color: var(--sage-dark);
+    font: italic 28px var(--serif);
+}
+
+.modal-details h2 {
+    font: 500 31px var(--serif);
+    margin: 8px 0;
+}
+
+.modal-details p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.modal-details .button {
+    margin: 8px 7px 0 0;
+}
+
+.toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    background: var(--ink);
+    color: white;
+    padding: 12px 18px;
+    font-size: 11px;
+    opacity: 0;
+    pointer-events: none;
+    transition: .25s;
+    z-index: 80;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+
+/* 15. RESPONSIVE DESIGN — TABLET
+   ========================================================= */
+
+@media (max-width: 1050px) {
+    .studio-layout {
+        grid-template-columns: 210px minmax(260px, 1fr);
+    }
+
+    .wardrobe-panel {
+        grid-column: 1/-1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .wardrobe-heading,
+    .outfit-slots,
+    .wardrobe-divider,
+    .studio-category-tabs,
+    .studio-products,
+    .full-button {
+        grid-column: auto;
+    }
+
+    .wardrobe-divider {
+        display: none;
+    }
+
+    .studio-products {
+        max-height: 220px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+/* 16. RESPONSIVE DESIGN — MOBILE
+   ========================================================= */
+
+@media (max-width: 760px) {
+    .site-header {
+        height: 70px;
+        padding: 0 5%;
+    }
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--paper);
+        padding: 18px 6%;
+        flex-direction: column;
+        gap: 10px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .nav-link {
+        text-align: left;
+    }
+
+    .nav-link.active:after {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 48px 7% 35px;
+    }
+
+    .hero-art {
+        height: 300px;
+        justify-self: center;
+        margin-top: 15px;
+    }
+
+    .hero-photo-one {
+        height: 85%;
+    }
+
+    .section-block {
+        padding: 55px 6%;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card {
+        height: 190px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .product-visual {
+        height: 210px;
+    }
+
+    .studio-banner {
+        margin: 0 6% 55px;
+        padding: 35px 7%;
+    }
+
+    .banner-orbit {
+        width: 130px;
+        height: 130px;
+        margin: 0;
+    }
+
+    .banner-card {
+        font-size: 11px;
+        padding: 15px;
+    }
+
+    .page-view {
+        padding: 45px 6% 65px;
+    }
+
+    .studio-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 15px;
+    }
+
+    .studio-step {
+        margin-top: 10px;
+    }
+
+    .small-note {
+        grid-column: 1/-1;
+    }
+
+    .model-stage {
+        min-height: 650px;
+        grid-row: 2;
+    }
+
+    .mannequin-wrap {
+        min-height: 550px;
+    }
+
+    .mannequin {
+        height: 520px;
+        width: 250px;
+    }
+
+    .wardrobe-panel {
+        grid-column: auto;
+        display: block;
+    }
+
+    .wardrobe-divider {
+        display: block;
+    }
+
+    .studio-products {
+        max-height: 300px;
+    }
+
+    .cart-layout,
+    .checkout-form,
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-summary {
+        order: 2;
+    }
+
+    .about-card {
+        grid-template-columns: 1fr;
+        padding: 32px;
+        gap: 15px;
+    }
+
+    .about-mark {
+        font-size: 65px;
+    }
+
+    .modal-product {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-visual {
+        height: 220px;
+    }
+}
+
+
+/* 17. RESPONSIVE DESIGN — SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 430px) {
+    .icon-button {
+        font-size: 19px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero-art {
+        height: 250px;
+    }
+
+    .product-visual {
+        height: 175px;
+    }
+
+    .studio-banner {
+        display: block;
+    }
+
+    .banner-orbit {
+        display: none;
+    }
+
+    .studio-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .model-stage {
+        min-height: 590px;
+    }
+
+    .mannequin-wrap {
+        min-height: 490px;
+    }
+
+    .mannequin {
+        height: 460px;
+        width: 220px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid .wide {
+        grid-column: auto;
+    }
+
+    .cart-row {
+        grid-template-columns: 70px 1fr auto;
+    }
+
+    .cart-thumb {
+        height: 80px;
+    }
+}
+
+
+/* 18. FITTING-ROOM ILLUSTRATION LAYERING
+   ========================================================= */
+
+/* Original model illustration */
+
+.model-svg {
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 5px 7px rgba(55, 65, 53, .08));
+}
+
+.model-svg g {
+    vector-effect: non-scaling-stroke;
+}
+
+#clothing-bottom,
+#clothing-dress,
+#clothing-top,
+#clothing-outerwear {
+    pointer-events: none;
+}
+
+#back-body-detail,
+#front-face-detail {
+    pointer-events: none;
+}
+
+.mannequin[data-side="back"] #hair-back {
+    display: block;
+}
+
+.mannequin[data-side="back"] #hair-front {
+    display: none;
+}
+
+.mannequin[data-side="front"] #hair-front {
+    display: block;
+}
+
+/* Virtual wardrobe hover */
+
+.studio-product {
+    transition: transform .18s, border-color .18s;
+}
+
+.studio-product:hover {
+    transform: translateY(-2px);
+    border-color: var(--sage);
+}
+
+
+/* 19. MODEL PROPORTIONS
+   ========================================================= */
+
+#model-proportions {
+    transform-box: view-box;
+    transform-origin: 160px 330px;
+    transition: transform .2s;
+}
+
+.mannequin[data-model="men"] #model-proportions {
+    transform: scaleX(1.08);
+}
+
+.mannequin[data-shape="slim"] #model-proportions {
+    transform: scaleX(.87);
+}
+
+.mannequin[data-shape="curvy"] #model-proportions {
+    transform: scaleX(1.15);
+}
+
+.mannequin[data-model="men"][data-shape="slim"] #model-proportions {
+    transform: scaleX(.96);
+}
+
+.mannequin[data-model="men"][data-shape="curvy"] #model-proportions {
+    transform: scaleX(1.2);
+}
+
+
+/* 20. VIRTUAL WARDROBE PRODUCT PHOTOS
+   ========================================================= */
+
+.studio-product .mini-visual {
+    height: 118px;
+    overflow: hidden;
+    background: #f0efe8;
+    display: grid;
+    place-items: center;
+}
+
+.studio-product .mini-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.studio-product strong {
+    line-height: 1.35;
+    min-height: 2.7em;
+}
+
+#clothing-bottom,
+#clothing-dress,
+#clothing-top,
+#clothing-outerwear {
+    pointer-events: none;
+}
+
+.garment {
+    isolation: isolate;
+}
+
+
+/* 21. COLOUR STYLING STUDIO — MAIN LAYOUT
+   ========================================================= */
+
+.colour-studio-layout {
+    display: grid;
+    grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+    padding: 0 7% 26px;
+}
+
+.colour-controls,
+.colour-preview-card,
+.combination-panel {
+    background: #fffefa;
+    border: 1px solid #e8e5dc;
+    box-shadow: 0 16px 42px rgba(47, 57, 48, .055);
+}
+
+.colour-controls {
+    padding: 25px 23px;
+}
+
+.studio-control-heading {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin: 0 0 15px;
+}
+
+.studio-control-heading > span {
+    font: 500 18px var(--serif);
+    color: var(--sage-dark);
+    border-bottom: 1px solid #aab5a4;
+    padding-bottom: 4px;
+    min-width: 25px;
+}
+
+.studio-control-heading b {
+    display: block;
+    font: 600 13px var(--sans);
+    color: var(--ink);
+}
+
+.studio-control-heading small {
+    display: block;
+    color: #858a80;
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+
+/* 22. COLOUR STUDIO — MODEL SELECTION
+   ========================================================= */
+
+.colour-model-choice {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin: 0 0 25px;
+}
+
+.colour-model-choice .model-button {
+    border: 1px solid #e5e4db;
+    background: #fffefa;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-size: 11px;
+}
+
+.colour-model-choice .model-button.selected {
+    border-color: var(--sage);
+    background: #f0f3ed;
+}
+
+.colour-model-choice .model-button i {
+    margin-left: auto;
+    color: var(--sage-dark);
+    font-style: normal;
+    opacity: 0;
+}
+
+.colour-model-choice .model-button.selected i {
+    opacity: 1;
+}
+
+
+/* 23. COLOUR STUDIO — COLOUR PICKERS
+   ========================================================= */
+
+.colour-select-label {
+    display: block;
+    font-size: 10px;
+    color: #73796f;
+    margin: 11px 0 6px;
+}
+
+.colour-select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #e5e4db;
+    background: #fffefa;
+    color: var(--ink);
+    font-size: 11px;
+}
+
+.colour-heading {
+    margin-top: 27px;
+}
+
+.colour-picker-row {
+    display: grid;
+    grid-template-columns: 1fr 42px 75px;
+    gap: 10px;
+    align-items: center;
+    margin: 13px 0 8px;
+    font-size: 11px;
+    color: #626b60;
+}
+
+.colour-picker-row input[type=color] {
+    width: 40px;
+    height: 32px;
+    padding: 2px;
+    border: 1px solid #e4e1d8;
+    background: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.colour-picker-row output {
+    font-size: 10px;
+    color: #858a80;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* 24. COLOUR STUDIO — PREDEFINED SWATCHES
+   ========================================================= */
+
+.swatch-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 8px 0 17px;
+}
+
+.colour-swatch {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: var(--swatch);
+    box-shadow: 0 0 0 1px #d8d8ce;
+    cursor: pointer;
+    padding: 0;
+}
+
+.colour-swatch.active {
+    box-shadow: 0 0 0 2px var(--sage-dark);
+    transform: scale(1.08);
+}
+
+.skin-picker-row {
+    margin-top: 13px;
+}
+
+.colour-reset {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+}
+
+
+/* 25. COLOUR STUDIO — MODEL PREVIEW
+   ========================================================= */
+
+.colour-preview-column {
+    min-width: 0;
+}
+
+.colour-preview-card {
+    padding: 18px 22px 14px;
+    background: linear-gradient(145deg, #fbfaf5, #f1f0e8);
+}
+
+.colour-preview-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 9px;
+    letter-spacing: .15em;
+    color: #7a8377;
+    font-weight: 700;
+}
+
+.fashion-figure-stage {
+    height: 650px;
+    max-height: 72vh;
+    min-height: 430px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.fashion-figure-svg {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    filter: drop-shadow(0 10px 8px rgba(52, 57, 47, .06));
+}
+
+.colour-preview-footer {
+    border-top: 1px solid #e2e1d8;
+    padding-top: 13px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    color: #72796e;
+    font-size: 10px;
+}
+
+.colour-preview-footer b {
+    color: #3d473e;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 5px;
+    background: var(--sage);
+    vertical-align: middle;
+}
+
+.bottom-dot {
+    background: #c9b69d;
+}
+
+
+/* 26. COLOUR STUDIO — OUTFIT COMBINATIONS
+   ========================================================= */
+
+.combination-panel {
+    margin-top: 18px;
+    padding: 23px;
+    display: grid;
+    grid-template-columns: minmax(170px, .8fr) minmax(0, 1.4fr);
+    gap: 18px;
+    align-items: center;
+}
+
+.combination-panel .eyebrow {
+    margin-bottom: 8px;
+}
+
+.combination-panel h3 {
+    font: 500 24px/1.1 var(--serif);
+    margin: 0 0 8px;
+}
+
+.combination-panel p:not(.eyebrow) {
+    font-size: 10px;
+    line-height: 1.7;
+    color: #7b8178;
+    margin: 0;
+}
+
+.combination-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.combo-button {
+    background: #faf9f4;
+    border: 1px solid #e8e5dc;
+    padding: 10px;
+    text-align: left;
+    color: var(--ink);
+}
+
+.combo-button:hover {
+    border-color: var(--sage);
+}
+
+.combo-button > span {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.combo-button > span i {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    display: block;
+    border: 1px solid rgba(0, 0, 0, .07);
+}
+
+.combo-button b,
+.combo-button small {
+    display: block;
+    font-size: 10px;
+}
+
+.combo-button small {
+    color: #858a80;
+    font-size: 9px;
+    margin-top: 3px;
+}
+
+.colour-note {
+    padding: 0 7% 55px;
+    color: #92968d;
+    font-size: 10px;
+    text-align: right;
+}
+
+
+/* 27. COLOUR STUDIO — TABLET RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .colour-studio-layout {
+        grid-template-columns: 1fr;
+        padding: 0 5% 24px;
+    }
+
+    .colour-controls {
+        order: 2;
+    }
+
+    .colour-preview-column {
+        order: 1;
+    }
+
+    .fashion-figure-stage {
+        height: 560px;
+        max-height: 68vh;
+    }
+
+    .combination-panel {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* 28. COLOUR STUDIO — MOBILE RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 520px) {
+    .colour-controls {
+        padding: 20px 16px;
+    }
+
+    .colour-preview-card {
+        padding: 15px 12px 12px;
+    }
+
+    .fashion-figure-stage {
+        height: 470px;
+        min-height: 390px;
+    }
+
+    .colour-preview-top {
+        font-size: 8px;
+    }
+
+    .combination-panel {
+        padding: 18px;
+    }
+
+    .colour-picker-row {
+        grid-template-columns: 1fr 42px 68px;
+    }
+}
+
+
+/* 29. BODY CUSTOMISATION & SHAPE CONTROLS
+   ========================================================= */
+
+.body-customisation {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+    margin: 10px 0 20px;
+}
+
+.range-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #596456;
+    margin: 12px 0 7px;
+}
+
+.range-label output {
+    font-weight: 700;
+    color: var(--sage-dark);
+    font-variant-numeric: tabular-nums;
+}
+
+.studio-range {
+    width: 100%;
+    accent-color: var(--sage-dark);
+    cursor: pointer;
+}
+
+.shape-label {
+    display: block;
+    font-size: 11px;
+    color: #596456;
+    margin: 14px 0 8px;
+}
+
+.shape-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+}
+
+.shape-buttons button {
+    padding: 9px 5px;
+    border: 1px solid #deded4;
+    background: #fffefa;
+    color: #596456;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.shape-buttons button.selected {
+    background: #eaf0e7;
+    border-color: var(--sage-dark);
+    color: #354536;
+}
+
+
+/* 30. PRODUCT IMAGE & PLACEHOLDER OVERRIDES
+   ========================================================= */
+
+.product-visual {
+    position: relative;
+    overflow: hidden;
+    background: #f0eee7;
+}
+
+.product-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #f4f1e9, #e7e9df);
+    color: #7b8877;
+    font: italic 22px var(--serif);
+}
+
+.product-placeholder[hidden] {
+    display: none !important;
+}
+
+
+/* 31. CART QUANTITY CONTROLS
+   ========================================================= */
+
+.cart-quantity {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 8px;
+}
+
+.cart-quantity button[data-qty] {
+    width: 23px;
+    height: 23px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: #fffefa;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1;
+    margin: 0;
+}
+
+.cart-quantity span {
+    font-size: 10px;
+    min-width: 12px;
+    text-align: center;
+}
+
+.cart-quantity button[data-remove] {
+    margin: 0 0 0 6px;
+}
+
+
+/* 32. DETAILED COLOUR STUDIO MODEL ARTWORK
+   ========================================================= */
+
+.fashion-model-canvas {
+    display: block;
+    height: 88%;
+    max-height: 88%;
+    width: auto;
+    max-width: 90%;
+    object-fit: contain;
+    transform-origin: center bottom;
+    transition: transform .18s ease;
+}
+
+.model-load-error {
+    max-width: 280px;
+    padding: 20px;
+    text-align: center;
+    color: #8a5148;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* 33. MODEL IMAGE RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 520px) {
+    .fashion-model-canvas {
+        max-height: 100%;
+        max-width: 100%;
+    }
+}
+
+
+/* 34. ORIGINAL ILLUSTRATION FALLBACK
+   ========================================================= */
+
+.fashion-model-image {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 10px 8px rgba(52, 57, 47, .06));
+}

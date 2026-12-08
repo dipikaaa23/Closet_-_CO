@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CLOSET & CO. — discover your style and explore outfit colour combinations in our colour studio.">
+  <title>CLOSET & CO. | Your Style, Your Way</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <div class="announcement">A little more you, in every outfit. <span>✦</span> Explore the colour studio</div>
+  <header class="site-header">
+    <a class="brand" href="#" data-view="home" aria-label="Closet and Co home">CLOSET <span>&</span> CO.<small>YOUR STYLE, YOUR WAY</small></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="home">Home</button>
+      <button class="nav-link" data-view="shop">Shop</button>
+      <button class="nav-link" data-view="studio">Colour studio</button>
+      <button class="nav-link" data-view="about">Our story</button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button" aria-label="Search" id="search-toggle">⌕</button>
+      <button class="icon-button" aria-label="Wishlist" data-view="wishlist">♡ <span class="count" id="wish-count">0</span></button>
+      <button class="icon-button" aria-label="Cart" data-view="cart">♧ <span class="count" id="cart-count">0</span></button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">☰</button>
+
+    </div>
+  </header>
+
+  <main>
+    <section class="view active" id="home-view">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">THE EVERYDAY EDIT · 2026</p>
+          <h1>Wear what<br><em>feels like you.</em></h1>
+          <p class="hero-text">Thoughtful pieces. Endless combinations. Find your next favourite look, then experiment with colours in our colour studio.</p>
+          <div class="hero-buttons">
+            <button class="button button-dark" data-view="shop">Explore the collection <span>↗</span></button>
+            <button class="text-button" data-view="studio">Enter colour studio →</button>
+          </div>
+
+          <div class="hero-note"><span class="tiny-flower">✳</span> A wardrobe that works a little harder for you.</div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-stamp">CURATED<br>FOR YOU</div>
+          <div class="hero-photo hero-photo-one"></div>
+          <div class="hero-photo hero-photo-two"></div>
+          <div class="hero-caption">THE SOFT STRUCTURE COLLECTION <span>01 / 04</span></div>
+        </div>
+        
+      </div>
+
+      <section class="section-block">
+        <div class="section-heading"><div><p class="eyebrow">A GOOD PLACE TO START</p><h2>Find your kind of fit.</h2></div><button class="text-button" data-view="shop">Shop everything →</button></div>
+        <div class="category-grid">
+          <button class="category-card category-women" data-category="Women"><span>01 / WOMENSWEAR</span><strong>For her</strong><i>Explore pieces ↗</i></button>
+          <button class="category-card category-men" data-category="Men"><span>02 / MENSWEAR</span><strong>For him</strong><i>Explore pieces ↗</i></button>
+          <button class="category-card category-layers" data-category="Outerwear"><span>03 / THE LAYERS</span><strong>One more layer</strong><i>Explore pieces ↗</i></button>
+        </div>
+      </section>
+
+      <section class="section-block soft-section">
+        <div class="section-heading"><div><p class="eyebrow">THE PIECES WE LOVE</p><h2>Currently on our moodboard.</h2></div><button class="text-button" data-view="shop">View all pieces →</button></div>
+        <div class="product-grid" id="home-products"></div>
+      </section>
+
+      <section class="studio-banner">
+        <div><p class="eyebrow">MEET YOUR NEW COLOUR STUDIO</p><h2>Play with colour.<br><em>Find your combination.</em></h2><p>Explore colour combinations and create a look that feels right.</p><button class="button button-light" data-view="studio">Explore colour studio ↗</button></div>
+        <div class="banner-orbit"><div class="orbit-dot">✳</div><div class="banner-card">YOUR LOOK,<br>YOUR WAY.</div></div>
+      </section>
+    </section>
+
+    <section class="view page-view" id="shop-view">
+      <div class="page-intro"><p class="eyebrow">THE CLOSET EDIT</p><h1>Pieces to make<br><em>your own.</em></h1><p>Easy-to-love essentials, ready to mix and match.</p></div>
+      <div class="shop-toolbar">
+        <div class="filter-row">
+          <button class="filter-chip selected" data-filter="All">All pieces</button>
+          <button class="filter-chip" data-filter="Women">Women</button>
+          <button class="filter-chip" data-filter="Men">Men</button>
+          <button class="filter-chip" data-filter="Tops">Tops</button>
+          <button class="filter-chip" data-filter="Bottoms">Bottoms</button>
+          <button class="filter-chip" data-filter="Outerwear">Outerwear</button>
+          <button class="filter-chip" data-filter="Dresses">Dresses</button>
+        </div>
+        <label class="sort-label">Sort by <select id="sort-select"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
+      </div>
+      <div class="product-grid" id="shop-products"></div>
+    </section>
+
+    <section class="view page-view" id="studio-view">
+      <div class="page-intro studio-intro"><p class="eyebrow">THE CLOSET & CO. COLOUR STUDIO</p><h1>Find your<br><em>colour story.</em></h1><p>Choose a full-body fashion illustration and experiment with outfit colour combinations.</p></div>
+      <div class="colour-studio-layout">
+        <aside class="colour-controls">
+          <div class="studio-control-heading"><span>01</span><div><b>Choose your model</b><small>Pick the fashion illustration.</small></div></div>
+          <div class="model-choice colour-model-choice"><button class="model-button selected" data-model="women"><span class="model-mini female-mini">♀</span><span>Women</span><i>✓</i></button><button class="model-button" data-model="men"><span class="model-mini male-mini">♂</span><span>Men</span><i>✓</i></button></div>
+          <div class="body-customisation">
+            <div class="studio-control-heading"><span>03</span><div><b>Adjust body proportions</b><small>Illustrative changes only, not body measurements.</small></div></div>
+            <label class="range-label" for="height-range"><span>Height</span><output id="height-value">168 cm</output></label><input class="studio-range" id="height-range" type="range" min="145" max="195" value="168">
+            <label class="range-label" for="weight-range"><span>Weight / width</span><output id="weight-value">58 kg</output></label><input class="studio-range" id="weight-range" type="range" min="40" max="110" value="58">
+            <span class="shape-label">Body shape</span><div class="shape-buttons"><button type="button" data-shape="slim">Slim</button><button type="button" data-shape="average" class="selected">Average</button><button type="button" data-shape="curvy">Curvy</button></div>
+          </div>
+          <div class="studio-control-heading colour-heading"><span>04</span><div><b>Choose your colours</b><small>Top and trousers change independently.</small></div></div>
+          <div class="colour-picker-row"><label for="top-colour">Top colour</label><input id="top-colour" type="color" value="#879780"><output id="top-hex">#879780</output></div>
+          <div class="swatch-row" id="top-swatches" aria-label="Top colour presets"></div>
+          <div class="colour-picker-row"><label for="bottom-colour">Trouser colour</label><input id="bottom-colour" type="color" value="#c9b69d"><output id="bottom-hex">#C9B69D</output></div>
+          <div class="swatch-row" id="bottom-swatches" aria-label="Trouser colour presets"></div>
+          <div class="colour-picker-row skin-picker-row"><label for="hair-colour">Hair colour</label><input id="hair-colour" type="color" value="#57453f"><output id="hair-hex">#57453F</output></div>
+          <button class="button button-dark colour-reset" id="reset-colours">Reset colours</button>
+        </aside>
+        <div class="colour-preview-column">
+          <div class="colour-preview-card">
+            <div class="colour-preview-top"><span>YOUR OUTFIT PREVIEW</span><span id="model-label">WOMEN'S MODEL</span></div>
+            <div class="fashion-figure-stage" id="fashion-figure-stage" aria-live="polite"></div>
+            <div class="colour-preview-footer"><span><i class="legend-dot top-dot"></i> Top <b id="top-colour-name">Sage</b></span><span><i class="legend-dot bottom-dot"></i> Trousers <b id="bottom-colour-name">Stone</b></span></div>
+          </div>
+          <div class="combination-panel"><div><p class="eyebrow">A LITTLE COLOUR THEORY</p><h3>Try a ready-made pairing.</h3><p>Explore combinations that feel balanced, tonal or full of contrast.</p></div><div class="combination-buttons"><button data-combo="sage" class="combo-button"><span><i style="background:#879780"></i><i style="background:#f1eee8"></i></span><b>Sage + Ivory</b><small>Soft & natural</small></button><button data-combo="navy" class="combo-button"><span><i style="background:#344b63"></i><i style="background:#eee7d8"></i></span><b>Navy + Cream</b><small>Classic contrast</small></button><button data-combo="earth" class="combo-button"><span><i style="background:#9a654d"></i><i style="background:#6e8065"></i></span><b>Terracotta + Olive</b><small>Warm & earthy</small></button><button data-combo="mono" class="combo-button"><span><i style="background:#343a38"></i><i style="background:#b6a28b"></i></span><b>Black + Stone</b><small>Quiet contrast</small></button><button data-combo="denim" class="combo-button"><span><i style="background:#54748b"></i><i style="background:#d8c5a8"></i></span><b>Denim + Sand</b><small>Relaxed classic</small></button><button data-combo="rose" class="combo-button"><span><i style="background:#d7a7a0"></i><i style="background:#6e8065"></i></span><b>Rose + Olive</b><small>Soft & earthy</small></button></div></div>
+        </div>
+      </div>
+      <p class="colour-note">Colour preview is for outfit inspiration. Screen settings may affect how colours appear in real life.</p>
+    </section>
+
+    <section class="view page-view" id="wishlist-view">
+      <div class="page-intro"><p class="eyebrow">SAVED WITH LOVE</p><h1>Your favourites.</h1><p>All the pieces you've had your eye on.</p></div>
+      <div class="product-grid" id="wishlist-products"></div>
+    </section>
+
+    <section class="view page-view" id="cart-view">
+      <div class="page-intro"><p class="eyebrow">YOUR LITTLE EDIT</p><h1>Shopping bag.</h1><p>Good choices, all in one place.</p></div>
+      <div class="cart-layout"><div id="cart-items" class="cart-items"></div><aside class="cart-summary" id="cart-summary"></aside></div>
+    </section>
+
+    <section class="view page-view" id="checkout-view">
+      <div class="page-intro"><p class="eyebrow">ALMOST YOURS</p><h1>Checkout.</h1><p>This is a demonstration checkout for the project.</p></div>
+      <form class="checkout-form" id="checkout-form">
+        <div class="checkout-fields"><h3>Delivery details</h3><div class="form-grid"><label>Full name<input required name="name" placeholder="Your name"></label><label>Email address<input required type="email" name="email" placeholder="you@example.com"></label><label class="wide">Delivery address<input required name="address" placeholder="Street, area, city"></label><label>Phone number<input required name="phone" placeholder="98XXXXXXXX"></label><label>Payment method<select name="payment"><option>Cash on Delivery (demo)</option><option>eSewa (demo)</option><option>Khalti (demo)</option></select></label></div><p class="small-note">No real payment is collected. Payment options are shown for interface demonstration only.</p></div>
+        <aside class="cart-summary" id="checkout-summary"></aside>
+        <button class="button button-dark" type="submit">Place demo order ↗</button>
+      </form>
+    </section>
+
+    <section class="view page-view" id="admin-view">
+      <div class="page-intro"><p class="eyebrow">STORE MANAGEMENT</p><h1>Shopkeeper studio.</h1><p>Add and manage the pieces shown in the customer store.</p></div>
+      <div class="admin-layout">
+        <form class="admin-form" id="product-form"><h3 id="admin-form-title">Add a new piece</h3><input type="hidden" name="id"><label>Product name<input required name="name" placeholder="e.g. The Sunday Shirt"></label><div class="form-grid"><label>Price (NPR)<input required type="number" min="1" name="price" placeholder="1800"></label><label>Category<select name="category"><option>Tops</option><option>Bottoms</option><option>Outerwear</option><option>Dresses</option></select></label><label>Collection<select name="audience"><option>Women</option><option>Men</option><option>Unisex</option></select></label><label>Colour<input required name="colour" placeholder="Sage green"></label></div><label>Description<textarea name="description" rows="3" placeholder="A little about this piece..."></textarea></label><label>Image URL (optional)<input name="image" placeholder="https://..."></label><button class="button button-dark" type="submit">Save product</button><button class="text-button hidden" type="button" id="cancel-edit">Cancel editing</button></form>
+        <div class="admin-products"><div class="admin-topline"><h3>Current products</h3><span id="admin-product-count"></span></div><div id="admin-product-list"></div></div>
+      </div>
+      <div class="admin-orders"><h3>Demo orders</h3><div id="admin-order-list"></div></div>
+    </section>
+
+    <section class="view page-view" id="about-view">
+      <div class="page-intro"><p class="eyebrow">A NOTE FROM US</p><h1>Style should feel<br><em>like your own.</em></h1><p>CLOSET & CO. is a student-built fashion e-commerce concept exploring a more playful way to discover and style clothing.</p></div>
+      <div class="about-card"><div class="about-mark">C<span>&</span>CO.</div><div><p class="eyebrow">THE IDEA</p><h2>Shop a piece.<br>Imagine the outfit.</h2><p>We bring a simple shopping experience together with a virtual outfit studio. Browse, save favourites, build combinations and preview a look on an illustrated model.</p><p class="small-note">Academic frontend demonstration. Product listings, cart, saved outfits and orders are stored locally in the browser.</p><button class="button button-dark" data-view="studio">Try the studio ↗</button></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-brand">CLOSET <span>&</span> CO.</div><p>Thoughtful pieces. Your kind of style.</p><div class="footer-links"><button data-view="shop">Shop</button><button data-view="studio">Colour studio</button><button data-view="admin">Shopkeeper</button></div><small>© 2026 CLOSET & CO. Student project demonstration.</small></footer>
+
+  <div class="modal-backdrop hidden" id="product-modal">
+    <div class="product-modal modal-card"><button class="modal-close" data-close-modal aria-label="Close">×</button><div id="modal-content"></div></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
